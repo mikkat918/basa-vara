@@ -4,6 +4,7 @@ import { propertyService } from '../services/propertyService'
 import { useAuthStore } from './authStore'
 
 export const usePropertyStore = defineStore('property', () => {
+  let detailRequestId = 0
   const results = ref([])
   const total = ref(0)
   const page = ref(1)
@@ -40,18 +41,28 @@ export const usePropertyStore = defineStore('property', () => {
   }
 
   async function loadDetails(id) {
+    const requestId = ++detailRequestId
     loading.value = true
     error.value = ''
     current.value = null
+    landlord.value = null
     try {
       const auth = useAuthStore()
-      const data = await propertyService.getById(id, { userId: auth.user?.id })
-      current.value = data.property
-      landlord.value = data.landlord
+      const response = await propertyService.getById(id, { userId: auth.user?.id })
+      const data = response?.data ?? response
+      const property = data?.property ?? data?.item ?? data
+      if (!property || property.id == null) {
+        throw new Error('Property details were not returned. Please try again.')
+      }
+      if (requestId !== detailRequestId) return
+      current.value = property
+      landlord.value = data?.landlord ?? property.landlord ?? null
     } catch (err) {
-      error.value = err.message
+      if (requestId === detailRequestId) {
+        error.value = err.message || 'Could not load this property. Please try again.'
+      }
     } finally {
-      loading.value = false
+      if (requestId === detailRequestId) loading.value = false
     }
   }
 

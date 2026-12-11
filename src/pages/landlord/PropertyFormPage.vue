@@ -46,7 +46,6 @@ async function save() {
           Property management
         </span>
 
-```
     <h1>{{ isEdit ? 'Edit property' : 'Add property' }}</h1>
 
     <p>
@@ -298,7 +297,6 @@ async function save() {
     </button>
   </div>
 </form>
-```
 
   </div>
 </template>

@@ -20,7 +20,6 @@ onMounted(() => chat.loadList())
           Communication
         </span>
 
-```
     <h1>Messages</h1>
 
     <p>
@@ -60,7 +59,6 @@ onMounted(() => chat.loadList())
     <ChatView />
   </div>
 </main>
-```
 
   </div>
 </template>

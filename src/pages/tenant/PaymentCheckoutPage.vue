@@ -25,7 +25,6 @@ async function pay() { loading.value = true; notice.value = ''; try { const resu
           Wallet &amp; payments
         </span>
 
-```
     <h1>Checkout</h1>
 
     <p>
@@ -220,7 +219,6 @@ async function pay() { loading.value = true; notice.value = ''; try { const resu
     </div>
   </aside>
 </div>
-```
 
   </div>
 </template>

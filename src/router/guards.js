@@ -2,8 +2,9 @@ import { useAuthStore } from '../stores/authStore'
 import { ROLES } from '../utils/constants'
 
 export function setupGuards(router) {
-  router.beforeEach((to) => {
+  router.beforeEach(async (to) => {
     const auth = useAuthStore()
+    await auth.restoreSession()
     const roles = to.meta.roles
     if (to.meta.guestOnly && auth.isAuthenticated) {
       return homeFor(auth.role)

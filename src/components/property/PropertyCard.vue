@@ -280,6 +280,15 @@ defineProps({
         </span>
       </div>
 
+      <router-link
+        class="details-link"
+        :to="`/property/${property.id}`"
+        :aria-label="`View details for ${property.title}`"
+      >
+        View property details
+        <span aria-hidden="true">→</span>
+      </router-link>
+
       <!-- Extra Content -->
       <div
         v-if="$slots.default"
@@ -601,6 +610,32 @@ defineProps({
   background: #cbd5e1;
 }
 
+.details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 12px;
+  color: #16734b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.details-link span {
+  transition: transform 0.16s ease;
+}
+
+.details-link:hover span {
+  transform: translateX(3px);
+}
+
+.details-link:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #16734b;
+  outline-offset: 2px;
+}
+
 /* ========================================
    Actions
 ======================================== */
@@ -683,6 +718,10 @@ defineProps({
   .meta {
     gap: 6px;
   }
+
+  .details-link {
+    min-height: 44px;
+  }
 }
 
 /* ========================================
@@ -691,6 +730,7 @@ defineProps({
 
 @media (prefers-reduced-motion: reduce) {
   .property-card,
+  .details-link span,
   .image-wrap img {
     transition: none;
   }

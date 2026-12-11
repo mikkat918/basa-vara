@@ -31,7 +31,6 @@ async function submit() {
 }
 </script>
 
-```vue
 <template>
   <section class="container page auth-shell">
     <!-- Decorative background -->
@@ -860,5 +859,4 @@ async function submit() {
   }
 }
 </style>
-```
 

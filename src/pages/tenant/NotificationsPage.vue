@@ -20,7 +20,6 @@ onMounted(() => notifications.load())
           Updates &amp; alerts
         </span>
 
-```
     <h1>Notifications</h1>
 
     <p>
@@ -96,7 +95,6 @@ onMounted(() => notifications.load())
     </p>
   </div>
 </section>
-```
 
   </div>
 </template>

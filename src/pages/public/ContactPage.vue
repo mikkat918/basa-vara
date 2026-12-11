@@ -1,11 +1,30 @@
 <script setup>
 import { reactive, ref } from 'vue'
+import { supportService } from '../../services/supportService'
 
 const form = reactive({ name: '', email: '', message: '' })
 const sent = ref(false)
+const sending = ref(false)
+const successMessage = ref('')
+const errorMessage = ref('')
 
-function submit() {
-  sent.value = true
+async function submit() {
+  sending.value = true
+  sent.value = false
+  successMessage.value = ''
+  errorMessage.value = ''
+  try {
+    await supportService.submit({ ...form })
+    sent.value = true
+    successMessage.value = 'Your message has been sent. Our support team will follow up.'
+    form.name = ''
+    form.email = ''
+    form.message = ''
+  } catch (error) {
+    errorMessage.value = error.message || 'We could not send your message. Please try again.'
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 

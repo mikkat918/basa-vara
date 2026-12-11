@@ -1,13 +1,14 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { authService } from '../services/authService'
-import { STORAGE_KEYS } from '../utils/constants'
-import { readJson, removeItem, writeJson } from '../utils/storage'
 
 export const useAuthStore = defineStore('auth', () => {
-  const session = ref(readJson(STORAGE_KEYS.SESSION, null))
+  // Authentication is established by the server's HttpOnly session cookie.
+  // This in-memory value is only a UI cache and is never persisted as authority.
+  const session = ref(null)
   const loading = ref(false)
   const error = ref('')
+  const initialized = ref(false)
 
   const user = computed(() => session.value?.user || null)
   const token = computed(() => session.value?.token || '')
@@ -16,8 +17,6 @@ export const useAuthStore = defineStore('auth', () => {
 
   function persist(next) {
     session.value = next
-    if (next) writeJson(STORAGE_KEYS.SESSION, next)
-    else removeItem(STORAGE_KEYS.SESSION)
   }
 
   async function login(payload) {
@@ -50,8 +49,19 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  function logout() {
-    persist(null)
+  async function restoreSession() {
+    if (initialized.value) return
+    initialized.value = true
+    try {
+      const currentUser = await authService.me()
+      if (currentUser) persist({ user: currentUser })
+    } catch {
+      persist(null)
+    }
+  }
+
+  async function logout() {
+    try { await authService.logout() } finally { persist(null) }
   }
 
   function setUser(nextUser) {
@@ -59,5 +69,5 @@ export const useAuthStore = defineStore('auth', () => {
     persist({ ...session.value, user: nextUser })
   }
 
-  return { session, user, token, isAuthenticated, role, loading, error, login, register, logout, setUser }
+  return { session, user, token, isAuthenticated, role, loading, error, initialized, login, register, restoreSession, logout, setUser }
 })

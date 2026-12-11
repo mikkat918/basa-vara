@@ -38,7 +38,7 @@ export const walletService = {
   },
 
   async unlockContact(userId, propertyId) {
-    if (!apiConfig.useMock) return request('/contacts/unlock', { method: 'POST', body: { propertyId } })
+    if (!apiConfig.useMock) return request(`/properties/${propertyId}/contact/unlock`, { method: 'POST' })
     await delay()
     const db = getDb()
     const existing = db.contactUnlocks.find((u) => u.userId === userId && u.propertyId === propertyId)
@@ -84,6 +84,14 @@ export const walletService = {
   },
 
   async getUnlockedContact(userId, propertyId) {
+    if (!apiConfig.useMock) {
+      try {
+        return await request(`/properties/${propertyId}/contact`)
+      } catch (error) {
+        if (error.status === 403 || error.status === 409) return { unlocked: false, contact: null }
+        throw error
+      }
+    }
     await delay(60)
     const db = getDb()
     const unlocked = db.contactUnlocks.some((u) => u.userId === userId && u.propertyId === propertyId)
@@ -94,6 +102,7 @@ export const walletService = {
   },
 
   async unlockedCount(userId) {
+    if (!apiConfig.useMock) return request('/wallet/unlocks/count')
     return getDb().contactUnlocks.filter((u) => u.userId === userId).length
   },
 }

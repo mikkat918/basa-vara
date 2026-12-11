@@ -29,7 +29,6 @@ function seed() {
       id: 'u-tenant-1',
       name: 'Rahim Uddin',
       email: 'tenant@basavara.test',
-      phone: '01711000001',
       role: 'tenant',
       avatar: '',
       verified: true,
@@ -43,7 +42,6 @@ function seed() {
       name: 'Fatima Akter',
       email: 'fatima@basavara.test',
       role: 'tenant',
-      phone: '01711000002',
       avatar: '',
       verified: true,
       status: 'active',
@@ -55,7 +53,6 @@ function seed() {
       id: 'u-landlord-1',
       name: 'Karim Hossain',
       email: 'landlord@basavara.test',
-      phone: '01811000001',
       role: 'landlord',
       avatar: '',
       verified: true,
@@ -70,7 +67,6 @@ function seed() {
       id: 'u-landlord-2',
       name: 'Nadia Rahman',
       email: 'nadia@basavara.test',
-      phone: '01811000002',
       role: 'landlord',
       avatar: '',
       verified: true,
@@ -85,7 +81,6 @@ function seed() {
       id: 'u-admin-1',
       name: 'Platform Admin',
       email: 'admin@basavara.test',
-      phone: '01911000001',
       role: 'admin',
       avatar: '',
       verified: true,
@@ -94,10 +89,9 @@ function seed() {
     },
   ]
 
-  const contactSecrets = {
-    'u-landlord-1': { name: 'Karim Hossain', phone: '01811000001' },
-    'u-landlord-2': { name: 'Nadia Rahman', phone: '01811000002' },
-  }
+  // Private contacts must never be seeded into client-side data. Contact
+  // disclosure is served only by the authenticated backend after unlock.
+  const contactSecrets = {}
 
   const properties = [
     {

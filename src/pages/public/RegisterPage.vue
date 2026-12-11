@@ -34,7 +34,6 @@ async function submit() {
 }
 </script>
 
-```vue
 <template>
   <section class="register-page">
     <div class="register-background">
